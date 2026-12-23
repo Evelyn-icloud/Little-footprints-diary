@@ -19,7 +19,7 @@
 
     <!-- 引入 Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- 引入 Google Fonts: Noto Sans TC 讓繁體中文更圓潤易讀 -->
+    <!-- 引入 Google Fonts: Noto Sans TC -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
@@ -65,7 +65,7 @@
     </script>
 
     <style>
-        /* 基礎樣式與隱藏捲軸，確保任何手機寬度都不會向右偏移 */
+        /* 基礎樣式與響應式滿版置中，防止任何螢幕寬度向右偏移 */
         *, *::before, *::after {
             box-sizing: border-box;
         }
@@ -78,6 +78,9 @@
             background-color: #F3EAE0;
             color: #4A3B2C;
             -webkit-tap-highlight-color: transparent;
+        }
+        body {
+            display: block;
         }
 
         /* 主容器置中滿版 */
@@ -142,7 +145,7 @@
             animation: fade-in 0.25s ease-out;
         }
 
-        /* 全螢幕 PWA 安全區域適配（劉海與底部指示條） */
+        /* 全螢幕 PWA 安全區域適配 */
         .safe-area-top {
             padding-top: max(1rem, env(safe-area-inset-top));
         }
@@ -151,9 +154,9 @@
         }
     </style>
 </head>
-<body class="block min-h-screen sm:py-6 sm:px-4">
+<body class="min-h-screen sm:py-6 sm:px-4">
 
-    <!-- 主應用程式容器（手機滿版置中，電腦上呈現精緻 App 比例） -->
+    <!-- 主應用程式容器 -->
     <div id="app-shell" class="app-container bg-cream-50 sm:min-h-[820px] sm:rounded-[2.25rem] sm:shadow-2xl sm:border sm:border-milktea-200/60 flex flex-col">
 
         <!-- 頂部標題列 -->
@@ -186,17 +189,17 @@
             <!-- ==================== 分頁 1：即時數胎動計數器 ==================== -->
             <section id="tab-tracker" class="tab-content tab-fade space-y-5">
 
-                <!-- 頂部孕期狀態卡（點擊可開啟懷孕週數計算設定） -->
+                <!-- 頂部孕期狀態卡（點擊開啟懷孕週數計算彈窗） -->
                 <div id="pregnancy-status-card" onclick="openPregnancyModal()" class="cursor-pointer transition active:scale-[0.99]">
-                    <!-- 由 JS 動態渲染未設定引導或已設定孕期進度 -->
+                    <!-- 由 JS 動態渲染 -->
                 </div>
 
                 <!-- 模式切換器 -->
                 <div class="bg-cream-200/70 p-1.5 rounded-2xl flex items-center relative border border-milktea-200/40">
-                    <button id="mode-btn-count10" onclick="switchMode('count10')" class="flex-1 py-2.5 px-3 rounded-xl text-sm font-bold transition-all duration-200 bg-white text-coral-600 shadow-sm">
+                    <button type="button" id="mode-btn-count10" onclick="switchMode('count10')" class="flex-1 py-2.5 px-3 rounded-xl text-sm font-bold transition-all duration-200 bg-white text-coral-600 shadow-sm">
                         數滿 10 次 <span class="block text-[10px] font-normal text-milktea-500">計時模式</span>
                     </button>
-                    <button id="mode-btn-hour1" onclick="switchMode('hour1')" class="flex-1 py-2.5 px-3 rounded-xl text-sm font-medium transition-all duration-200 text-milktea-700 hover:text-milktea-900">
+                    <button type="button" id="mode-btn-hour1" onclick="switchMode('hour1')" class="flex-1 py-2.5 px-3 rounded-xl text-sm font-medium transition-all duration-200 text-milktea-700 hover:text-milktea-900">
                         限時 1 小時 <span class="block text-[10px] font-normal text-milktea-500">倒數模式</span>
                     </button>
                 </div>
@@ -228,28 +231,21 @@
 
                 <!-- 中央超大圓形「記錄胎動」按鈕區 -->
                 <div class="flex flex-col items-center justify-center py-3 relative">
-                    <!-- 進度提示文字 -->
-                    <p id="tracker-status-hint" class="text-xs text-milktea-500 mb-4 h-4 transition-all">
+                    <p id="tracker-status-hint" class="text-xs text-milktea-500 mb-4 h-4 transition-all text-center">
                         輕點下方小腳丫，開始記錄寶寶的第一下胎動
                     </p>
 
-                    <!-- 按鈕與水波紋容器 -->
                     <div class="relative flex items-center justify-center">
-                        <!-- 水波紋層（由 JS 動態觸發） -->
                         <div id="ripple-container" class="absolute inset-0 pointer-events-none flex items-center justify-center"></div>
 
-                        <!-- 主圓形按鈕 -->
-                        <button id="kick-main-btn" onclick="recordKick()" aria-label="記錄胎動"
+                        <button type="button" id="kick-main-btn" onclick="recordKick()" aria-label="記錄胎動"
                             class="relative z-10 w-52 h-52 rounded-full bg-gradient-to-br from-coral-400 to-coral-500 text-white shadow-coral-glow flex flex-col items-center justify-center active:scale-95 transition-transform duration-150 select-none border-4 border-white/80">
-                            <!-- 可愛雙腳丫 SVG -->
                             <svg class="w-14 h-14 mb-1 drop-shadow-sm opacity-95" viewBox="0 0 64 64" fill="currentColor">
-                                <!-- 左小腳 -->
                                 <path d="M23.5 29c-4.2-.8-8.2 1.8-9 6.2-.7 3.5.7 7.1 3.3 9.4 2.1 1.8 4.9 2.3 7.4 1.1 2.9-1.4 4.1-4.8 3.7-8.1-.4-3.8-1.9-7.9-5.4-8.6z"/>
                                 <circle cx="15.5" cy="23.5" r="2.7"/>
                                 <circle cx="21" cy="21" r="2.5"/>
                                 <circle cx="26.5" cy="22" r="2.3"/>
                                 <circle cx="30.8" cy="25.2" r="2"/>
-                                <!-- 右小腳 -->
                                 <path d="M40.5 34c4.2-.8 8.2 1.8 9 6.2.7 3.5-.7 7.1-3.3 9.4-2.1 1.8-4.9 2.3-7.4 1.1-2.9-1.4-4.1-4.8-3.7-8.1.4-3.8 1.9-7.9 5.4-8.6z" opacity="0.88"/>
                                 <circle cx="48.5" cy="28.5" r="2.7" opacity="0.88"/>
                                 <circle cx="43" cy="26" r="2.5" opacity="0.88"/>
@@ -261,32 +257,29 @@
                         </button>
                     </div>
 
-                    <!-- 防連點冷卻倒數提示（僅在鎖定啟動且冷卻中顯示） -->
-                    <div id="cooldown-badge" class="mt-4 h-6 flex items-center justify-center">
-                        <!-- 動態填入 -->
-                    </div>
+                    <div id="cooldown-badge" class="mt-4 h-6 flex items-center justify-center"></div>
                 </div>
 
                 <!-- 控制按鈕列（撤銷 / 暫停 / 結束儲存） -->
                 <div class="grid grid-cols-3 gap-2.5">
-                    <button id="btn-undo" onclick="undoLastKick()" disabled
+                    <button type="button" id="btn-undo" onclick="undoLastKick()" disabled
                         class="py-3 px-2 rounded-2xl bg-white border border-milktea-200/80 text-milktea-700 text-xs font-bold flex flex-col items-center justify-center gap-1 shadow-sm disabled:opacity-40 active:scale-95 transition">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6"/></svg>
                         撤銷上一筆
                     </button>
-                    <button id="btn-pause" onclick="togglePause()" disabled
+                    <button type="button" id="btn-pause" onclick="togglePause()" disabled
                         class="py-3 px-2 rounded-2xl bg-white border border-milktea-200/80 text-milktea-700 text-xs font-bold flex flex-col items-center justify-center gap-1 shadow-sm disabled:opacity-40 active:scale-95 transition">
                         <svg id="icon-pause" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 9v6m4-6v6m7-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                         <span id="text-pause">暫停計時</span>
                     </button>
-                    <button id="btn-finish" onclick="openSaveModal()" disabled
+                    <button type="button" id="btn-finish" onclick="openSaveModal(false)" disabled
                         class="py-3 px-2 rounded-2xl bg-milktea-700 text-white text-xs font-bold flex flex-col items-center justify-center gap-1 shadow-sm disabled:opacity-40 active:scale-95 transition">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
                         結束並儲存
                     </button>
                 </div>
 
-                <!-- 連續踢動防連點開關卡片 -->
+                <!-- 連續踢動防連點開關卡片（預設開啟） -->
                 <div class="bg-white rounded-2xl p-3.5 shadow-soft border border-milktea-100 flex items-center justify-between gap-3">
                     <div class="flex items-start gap-2.5">
                         <div class="w-8 h-8 rounded-xl bg-cream-200 flex items-center justify-center text-milktea-700 shrink-0 mt-0.5">
@@ -309,9 +302,7 @@
                         <span class="text-xs font-bold text-milktea-900">本次情境與感受標籤</span>
                         <span class="text-[11px] text-milktea-500">可複選</span>
                     </div>
-                    <div id="tracker-tags-container" class="flex flex-wrap gap-2">
-                        <!-- 由 JS 渲染標籤按鈕 -->
-                    </div>
+                    <div id="tracker-tags-container" class="flex flex-wrap gap-2"></div>
                     <div>
                         <input type="text" id="tracker-note-input" oninput="handleNoteInput()" placeholder="寫點小備註（例如：喝完溫牛奶後特別活潑...）"
                             class="w-full text-xs bg-cream-100/80 border border-milktea-200/60 rounded-xl px-3.5 py-2.5 text-milktea-900 placeholder-milktea-500/70 focus:outline-none focus:border-coral-400 transition">
@@ -321,7 +312,6 @@
 
             <!-- ==================== 分頁 2：歷史紀錄管理 ==================== -->
             <section id="tab-history" class="tab-content tab-fade hidden space-y-4">
-                <!-- 頂部操作列：匯出產檢摘要 -->
                 <div class="bg-white rounded-3xl p-4 shadow-soft border border-milktea-100 flex flex-col gap-3">
                     <div class="flex items-center justify-between">
                         <div>
@@ -331,28 +321,28 @@
                         <span id="history-total-badge" class="text-xs font-bold text-coral-600 bg-coral-50 px-2.5 py-1 rounded-full">共 0 筆</span>
                     </div>
                     <div class="grid grid-cols-2 gap-2">
-                        <button onclick="copyMedicalSummary()" class="py-2.5 px-3 rounded-xl bg-cream-200/80 hover:bg-cream-200 text-milktea-900 text-xs font-bold flex items-center justify-center gap-1.5 transition active:scale-95">
+                        <button type="button" onclick="copyMedicalSummary()" class="py-2.5 px-3 rounded-xl bg-cream-200/80 hover:bg-cream-200 text-milktea-900 text-xs font-bold flex items-center justify-center gap-1.5 transition active:scale-95">
                             <svg class="w-4 h-4 text-coral-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/></svg>
                             複製產檢摘要
                         </button>
-                        <button onclick="exportCSV()" class="py-2.5 px-3 rounded-xl bg-coral-500 hover:bg-coral-600 text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm transition active:scale-95">
+                        <button type="button" onclick="exportCSV()" class="py-2.5 px-3 rounded-xl bg-coral-500 hover:bg-coral-600 text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm transition active:scale-95">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
                             下載 CSV 報表
                         </button>
                     </div>
 
-                    <!-- 資料備份與還原 (JSON) 區塊 -->
+                    <!-- 資料備份與還原 (JSON) -->
                     <div class="pt-3 border-t border-milktea-100 space-y-2">
                         <div class="flex items-center justify-between">
                             <span class="text-xs font-bold text-milktea-700">資料備份與還原 (JSON)</span>
                             <span class="text-[10px] text-milktea-500">換機或更新前完整備份</span>
                         </div>
                         <div class="grid grid-cols-2 gap-2">
-                            <button onclick="exportJsonBackup()" class="py-2.5 px-3 rounded-xl bg-cream-100 hover:bg-cream-200 border border-milktea-200/70 text-milktea-800 text-xs font-bold flex items-center justify-center gap-1.5 transition active:scale-95">
+                            <button type="button" onclick="exportJsonBackup()" class="py-2.5 px-3 rounded-xl bg-cream-100 hover:bg-cream-200 border border-milktea-200/70 text-milktea-800 text-xs font-bold flex items-center justify-center gap-1.5 transition active:scale-95">
                                 <svg class="w-4 h-4 text-milktea-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"/></svg>
                                 匯出 JSON 備份
                             </button>
-                            <button onclick="triggerJsonImport()" class="py-2.5 px-3 rounded-xl bg-cream-100 hover:bg-cream-200 border border-milktea-200/70 text-milktea-800 text-xs font-bold flex items-center justify-center gap-1.5 transition active:scale-95">
+                            <button type="button" onclick="triggerJsonImport()" class="py-2.5 px-3 rounded-xl bg-cream-100 hover:bg-cream-200 border border-milktea-200/70 text-milktea-800 text-xs font-bold flex items-center justify-center gap-1.5 transition active:scale-95">
                                 <svg class="w-4 h-4 text-coral-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
                                 匯入 JSON 還原
                             </button>
@@ -362,14 +352,11 @@
                 </div>
 
                 <!-- 歷史紀錄列表容器 -->
-                <div id="history-list" class="space-y-4">
-                    <!-- 由 JS 動態生成依日期分組的卡片 -->
-                </div>
+                <div id="history-list" class="space-y-4"></div>
             </section>
 
             <!-- ==================== 分頁 3：統計與趨勢視覺化 ==================== -->
             <section id="tab-stats" class="tab-content tab-fade hidden space-y-4">
-                <!-- 今日概覽卡片 -->
                 <div class="grid grid-cols-2 gap-3">
                     <div class="bg-gradient-to-br from-coral-400 to-coral-500 rounded-3xl p-4 text-white shadow-coral-glow">
                         <p class="text-xs opacity-90 mb-1">今日累積胎動</p>
@@ -387,7 +374,7 @@
                     </div>
                 </div>
 
-                <!-- 近 7 天每日胎動長條圖（純 SVG 繪製） -->
+                <!-- 近 7 天每日胎動長條圖 -->
                 <div class="bg-white rounded-3xl p-5 shadow-soft border border-milktea-100">
                     <div class="flex items-center justify-between mb-4">
                         <div>
@@ -396,9 +383,7 @@
                         </div>
                         <span id="stats-7day-avg" class="text-[11px] font-bold text-milktea-700 bg-cream-200 px-2.5 py-1 rounded-full">日均 0 次</span>
                     </div>
-                    <div id="chart-7days-container" class="w-full h-44 flex items-center justify-center">
-                        <!-- 由 JS 動態生成 SVG 長條圖 -->
-                    </div>
+                    <div id="chart-7days-container" class="w-full h-44 flex items-center justify-center"></div>
                 </div>
 
                 <!-- 寶寶最活躍時段分佈 -->
@@ -410,9 +395,7 @@
                         </div>
                         <span id="stats-peak-period" class="text-xs font-bold text-coral-600 bg-coral-50 px-2.5 py-1 rounded-full">尚無資料</span>
                     </div>
-                    <div id="period-bars-container" class="space-y-3 pt-1">
-                        <!-- 由 JS 渲染早/午/晚/深夜橫條 -->
-                    </div>
+                    <div id="period-bars-container" class="space-y-3 pt-1"></div>
                 </div>
             </section>
 
@@ -423,7 +406,6 @@
                     <p class="text-xs text-milktea-700 leading-relaxed">胎動是寶寶在子宮內向媽咪報平安的方式，養成每天固定時間感受胎動的習慣，能幫助您更安心度過孕期。</p>
                 </div>
 
-                <!-- 衛教重點卡片 -->
                 <div class="space-y-3">
                     <div class="bg-white rounded-2xl p-4 shadow-soft border border-milktea-100">
                         <div class="flex items-center gap-2 mb-1.5">
@@ -441,7 +423,7 @@
                             <h3 class="text-sm font-bold text-milktea-900">姿勢與計算原則</h3>
                         </div>
                         <p class="text-xs text-milktea-700 leading-relaxed pl-8">
-                            建議採取<strong class="text-milktea-900">左側躺</strong>或舒適半坐臥，雙手輕放腹部專心感受。寶寶無論是輕踢、翻身、滾動都算胎動；但<strong class="text-milktea-900">連續好幾下的動作只算 1 次</strong>，建議間隔 1～2 分鐘以上再算下一次（可開啟本 App 的防連點鎖定功能）。
+                            建議採取<strong class="text-milktea-900">左側躺</strong>或舒適半坐臥，雙手輕放腹部專心感受。寶寶無論是輕踢、翻身、滾動都算胎動；但<strong class="text-milktea-900">連續好幾下的動作只算 1 次</strong>，建議間隔 1～2 分鐘以上再算下一次（本 App 預設已開啟 1 分鐘防連點鎖定）。
                         </p>
                     </div>
 
@@ -455,7 +437,6 @@
                         </p>
                     </div>
 
-                    <!-- 警訊提醒 -->
                     <div class="bg-coral-50 rounded-2xl p-4 border border-coral-200">
                         <div class="flex items-center gap-2 mb-1.5 text-coral-600">
                             <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
@@ -481,33 +462,32 @@
                         <div class="mt-3 pt-3 border-t border-milktea-100 space-y-2 text-xs text-milktea-700 leading-relaxed">
                             <p><strong class="text-milktea-900">iPhone (Safari)：</strong>點擊底部「分享」圖示 → 選擇「加入主畫面」→ 點擊「新增」。</p>
                             <p><strong class="text-milktea-900">Android (Chrome)：</strong>點擊右上角選單（⋮）→ 選擇「加到主畫面」或「安裝應用程式」。</p>
-                            <p class="text-[11px] text-milktea-500">※ 若透過固定網址（如 GitHub Pages / Netlify）開啟，日後更新檔案時手機重新整理即可自動同步最新版，且資料完整保留。</p>
+                            <p class="text-[11px] text-milktea-500">※ 若透過固定網址（如 Tiiny.host / Cloudflare Pages / GitHub Pages）開啟，日後更新檔案時手機重新整理即可自動同步最新版，且資料完整保留。</p>
                         </div>
                     </details>
                 </div>
 
-                <!-- 免責聲明 -->
                 <p class="text-[11px] text-milktea-500 text-center px-4 pt-2 leading-relaxed">
                     ※ 貼心提醒：本工具僅供孕期日常胎動紀錄與自我觀察參考，不具備任何醫療診斷效力。如有任何身體不適或疑慮，請務必諮詢專業婦產科醫師。
                 </p>
             </section>
         </main>
 
-        <!-- 底部導覽列（原生 App 風格，固定置中與主容器完美對齊） -->
+        <!-- 底部導覽列（fixed 置中與主容器完美對齊） -->
         <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] bg-white/95 backdrop-blur-md border-t border-milktea-200/60 px-4 pt-2 safe-area-bottom flex justify-around items-center z-30">
-            <button onclick="switchTab('tracker')" id="nav-tracker" class="nav-btn flex flex-col items-center gap-1 py-1 px-3 rounded-2xl text-coral-500 transition">
+            <button type="button" onclick="switchTab('tracker')" id="nav-tracker" class="nav-btn flex flex-col items-center gap-1 py-1 px-3 rounded-2xl text-coral-500 transition">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
                 <span class="text-[11px] font-bold">計數</span>
             </button>
-            <button onclick="switchTab('history')" id="nav-history" class="nav-btn flex flex-col items-center gap-1 py-1 px-3 rounded-2xl text-milktea-500 hover:text-milktea-700 transition">
+            <button type="button" onclick="switchTab('history')" id="nav-history" class="nav-btn flex flex-col items-center gap-1 py-1 px-3 rounded-2xl text-milktea-500 hover:text-milktea-700 transition">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg>
                 <span class="text-[11px] font-medium">紀錄</span>
             </button>
-            <button onclick="switchTab('stats')" id="nav-stats" class="nav-btn flex flex-col items-center gap-1 py-1 px-3 rounded-2xl text-milktea-500 hover:text-milktea-700 transition">
+            <button type="button" onclick="switchTab('stats')" id="nav-stats" class="nav-btn flex flex-col items-center gap-1 py-1 px-3 rounded-2xl text-milktea-500 hover:text-milktea-700 transition">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
                 <span class="text-[11px] font-medium">統計</span>
             </button>
-            <button onclick="switchTab('guide')" id="nav-guide" class="nav-btn flex flex-col items-center gap-1 py-1 px-3 rounded-2xl text-milktea-500 hover:text-milktea-700 transition">
+            <button type="button" onclick="switchTab('guide')" id="nav-guide" class="nav-btn flex flex-col items-center gap-1 py-1 px-3 rounded-2xl text-milktea-500 hover:text-milktea-700 transition">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
                 <span class="text-[11px] font-medium">指南</span>
             </button>
@@ -524,7 +504,6 @@
                     <p id="modal-subtitle" class="text-xs text-milktea-500">寶寶很有活力呢，將這次的美好紀錄存下來吧！</p>
                 </div>
 
-                <!-- 摘要資訊 -->
                 <div class="bg-white rounded-2xl p-3.5 border border-milktea-100 flex justify-around text-center">
                     <div>
                         <p class="text-[11px] text-milktea-500">胎動次數</p>
@@ -537,7 +516,6 @@
                     </div>
                 </div>
 
-                <!-- 彈窗內快速補選標籤與備註 -->
                 <div class="space-y-2">
                     <p class="text-xs font-bold text-milktea-700">確認標籤與備註</p>
                     <div id="modal-tags-container" class="flex flex-wrap gap-1.5"></div>
@@ -545,29 +523,28 @@
                         class="w-full text-xs bg-white border border-milktea-200 rounded-xl px-3 py-2.5 text-milktea-900 focus:outline-none focus:border-coral-400">
                 </div>
 
-                <!-- 彈窗按鈕 -->
                 <div class="grid grid-cols-2 gap-2.5 pt-1">
-                    <button onclick="closeSaveModal()" class="py-3 rounded-2xl bg-cream-200 text-milktea-700 text-xs font-bold active:scale-95 transition">
+                    <button type="button" onclick="closeSaveModal()" class="py-3 rounded-2xl bg-cream-200 text-milktea-700 text-xs font-bold active:scale-95 transition">
                         返回繼續
                     </button>
-                    <button onclick="confirmSaveRecord()" class="py-3 rounded-2xl bg-coral-500 text-white text-xs font-bold shadow-md active:scale-95 transition">
+                    <button type="button" onclick="confirmSaveRecord()" class="py-3 rounded-2xl bg-coral-500 text-white text-xs font-bold shadow-md active:scale-95 transition">
                         一鍵儲存紀錄
                     </button>
                 </div>
-                <button onclick="discardCurrentSession()" class="w-full text-[11px] text-milktea-500 hover:text-coral-600 py-1 transition">
+                <button type="button" onclick="discardCurrentSession()" class="w-full text-[11px] text-milktea-500 hover:text-coral-600 py-1 transition">
                     放棄這次紀錄並重置
                 </button>
             </div>
         </div>
 
-        <!-- ==================== 刪除確認彈窗（取代 confirm） ==================== -->
+        <!-- ==================== 刪除確認彈窗 ==================== -->
         <div id="delete-modal" class="fixed inset-0 bg-milktea-900/40 backdrop-blur-xs z-50 hidden items-center justify-center p-5">
             <div class="bg-cream-50 w-full max-w-xs rounded-3xl p-6 shadow-2xl border border-milktea-100 text-center space-y-4 tab-fade">
                 <h3 class="text-base font-bold text-milktea-900">確定要刪除這筆紀錄嗎？</h3>
                 <p class="text-xs text-milktea-500">刪除後將無法復原喔。</p>
                 <div class="grid grid-cols-2 gap-2.5">
-                    <button onclick="closeDeleteModal()" class="py-2.5 rounded-2xl bg-cream-200 text-milktea-700 text-xs font-bold">取消</button>
-                    <button onclick="executeDeleteRecord()" class="py-2.5 rounded-2xl bg-coral-500 text-white text-xs font-bold">確認刪除</button>
+                    <button type="button" onclick="closeDeleteModal()" class="py-2.5 rounded-2xl bg-cream-200 text-milktea-700 text-xs font-bold">取消</button>
+                    <button type="button" onclick="executeDeleteRecord()" class="py-2.5 rounded-2xl bg-coral-500 text-white text-xs font-bold">確認刪除</button>
                 </div>
             </div>
         </div>
@@ -580,12 +557,11 @@
                         <h3 class="text-base font-bold text-milktea-900">懷孕週數計算</h3>
                         <p class="text-[11px] text-milktea-500">設定後將自動帶入每筆胎動紀錄與產檢報表</p>
                     </div>
-                    <button onclick="closePregnancyModal()" aria-label="關閉" class="p-1.5 rounded-full bg-cream-200 text-milktea-700 hover:bg-milktea-200 transition">
+                    <button type="button" onclick="closePregnancyModal()" aria-label="關閉" class="p-1.5 rounded-full bg-cream-200 text-milktea-700 hover:bg-milktea-200 transition">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
                     </button>
                 </div>
 
-                <!-- 計算方式切換 -->
                 <div class="bg-cream-200/80 p-1 rounded-2xl grid grid-cols-2 gap-1">
                     <button type="button" id="calc-tab-edd" onclick="switchCalcMethod('edd')" class="py-2 rounded-xl text-xs font-bold bg-white text-coral-600 shadow-xs transition">
                         依預產期 (EDD)
@@ -595,7 +571,6 @@
                     </button>
                 </div>
 
-                <!-- 輸入欄位 -->
                 <div class="space-y-3">
                     <div id="input-group-edd">
                         <label class="block text-xs font-bold text-milktea-700 mb-1.5">預產期日期</label>
@@ -659,7 +634,6 @@
                     </div>
                 </div>
 
-                <!-- 操作按鈕 -->
                 <div class="grid grid-cols-2 gap-2.5 pt-1">
                     <button type="button" onclick="closePregnancyModal()" class="py-3 rounded-2xl bg-cream-200 text-milktea-700 text-xs font-bold active:scale-95 transition">
                         取消
@@ -685,7 +659,6 @@
                     <p class="text-xs text-milktea-500">請確認備份內容並選擇還原方式</p>
                 </div>
 
-                <!-- 備份預覽資訊 -->
                 <div class="bg-white rounded-2xl p-3.5 border border-milktea-100 space-y-2 text-xs">
                     <div class="flex justify-between">
                         <span class="text-milktea-500">備份匯出時間</span>
@@ -701,7 +674,6 @@
                     </div>
                 </div>
 
-                <!-- 還原模式按鈕 -->
                 <div class="space-y-2">
                     <button type="button" onclick="executeJsonRestore('merge')" class="w-full py-3 px-4 rounded-2xl bg-coral-500 hover:bg-coral-600 text-white text-xs font-bold shadow-md active:scale-95 transition">
                         合併紀錄（保留現有＋匯入不重複）
@@ -724,63 +696,152 @@
 
     <script>
         // ==========================================
-        // 1. 全域狀態與常數定義
+        // 1. 安全儲存層（localStorage 失敗時自動降級為記憶體暫存）
+        // ==========================================
+        const memoryStorage = {};
+
+        function safeGetItem(key) {
+            try {
+                const val = window.localStorage.getItem(key);
+                return val !== null ? val : (key in memoryStorage ? memoryStorage[key] : null);
+            } catch (e) {
+                return key in memoryStorage ? memoryStorage[key] : null;
+            }
+        }
+
+        function safeSetItem(key, value) {
+            memoryStorage[key] = value;
+            try {
+                window.localStorage.setItem(key, value);
+            } catch (e) {
+                // 預覽 iframe 權限受限或容量已滿時，保留記憶體暫存不中斷腳本
+            }
+        }
+
+        function safeRemoveItem(key) {
+            delete memoryStorage[key];
+            try {
+                window.localStorage.removeItem(key);
+            } catch (e) {}
+        }
+
+        // ==========================================
+        // 2. 全域常數、孕期週數資料與應用程式狀態
         // ==========================================
         const STORAGE_KEY = 'fetal_movement_records_v1';
         const SETTINGS_KEY = 'fetal_movement_settings_v1';
         const PREGNANCY_KEY = 'fetal_movement_pregnancy_v1';
         const ACTIVE_SESSION_KEY = 'littleFeetActiveSession';
         const PRESET_TAGS = ['飯後', '睡前', '左側躺', '輕踢', '翻身', '打嗝'];
-        const COOLDOWN_SECONDS = 60; // 防連點冷卻時間：60 秒
-        const ONE_HOUR_SECONDS = 3600; // 限時 1 小時模式總秒數
+        const COOLDOWN_SECONDS = 60;
+        const ONE_HOUR_SECONDS = 3600;
         const ONE_HOUR_MS = ONE_HOUR_SECONDS * 1000;
-        // 應用程式即時狀態（全面改用系統時間戳記計算，確保背景不斷線）
-        let state = {
-            mode: 'count10',           // 'count10' | 'hour1'
-            isRunning: false,          // 是否正在計時中
-            isPaused: false,           // 是否暫停中
-            startTime: null,           // 開始時間戳記 (ms)
-            accumulatedPausedMs: 0,    // 已累計暫停毫秒數
-            pausedAt: null,            // 目前暫停開始時間戳記 (ms)
-            cooldownUntil: null,       // 防連點冷卻結束時間戳記 (ms)
-            kicks: [],                 // 每次踢動的時間戳記陣列 [timestamp, ...]
-            selectedTags: [],          // 已選標籤
-            note: '',                  // 備註文字
-            cooldownEnabled: true,     // 是否開啟 1 分鐘防連點鎖定（預設開啟）
-            goalModalShown: false,     // 避免倒數歸零時重複彈出結算視窗
-            timerInterval: null,
-            pendingDeleteId: null,
-            pendingRestoreData: null,  // 暫存待確認還原的 JSON 資料
-            calcMethod: 'edd'          // 懷孕週數計算方式：'edd' | 'lmp'
+
+        // 4～40 週寶寶蔬果大小比喻與每週小提醒
+        const WEEKLY_BABY_GUIDE = {
+            4:  { icon: '🌱', size: '罌粟籽', tip: '受精卵剛著床，記得開始補充葉酸並多休息。' },
+            5:  { icon: '🫘', size: '白芝麻', tip: '寶寶的小心臟開始發育囉，保持心情愉快！' },
+            6:  { icon: '🫛', size: '扁豆', tip: '可能開始有輕微害喜，少量多餐會比較舒服。' },
+            7:  { icon: '🫐', size: '藍莓', tip: '寶寶的小手小腳正在萌芽，注意水分補充。' },
+            8:  { icon: '🍓', size: '覆盆子', tip: '超音波通常能聽到強而有力的心跳聲了！' },
+            9:  { icon: '🍇', size: '小葡萄', tip: '寶寶的臉部輪廓漸漸成形，避免過度勞累。' },
+            10: { icon: '🍊', size: '金桔', tip: '重要器官已初步建立，準備預約第一次正式產檢。' },
+            11: { icon: '🫒', size: '無花果', tip: '寶寶開始會在子宮裡伸懶腰，只是還太小感覺不到。' },
+            12: { icon: '🍋', size: '萊姆', tip: '即將滿三個月！可與醫師討論初唐或 NIPT 篩檢。' },
+            13: { icon: '🍑', size: '小水蜜桃', tip: '進入相對穩定的孕中期，害喜通常會逐漸緩解。' },
+            14: { icon: '🍋', size: '檸檬', tip: '寶寶開始練習吞嚥羊水，媽咪可以適度散步。' },
+            15: { icon: '🍎', size: '小蘋果', tip: '骨骼越來越強壯，記得攝取足夠的鈣質。' },
+            16: { icon: '🥑', size: '酪梨', tip: '部分經產婦媽咪可能偶爾會感覺到像小魚吐泡泡的初胎動。' },
+            17: { icon: '🍐', size: '西洋梨', tip: '寶寶的聽覺開始發展，可以輕聲跟寶寶說話囉！' },
+            18: { icon: '🫑', size: '甜椒', tip: '越來越多媽咪會感受到輕微的胎動，像蝴蝶拍翅一樣。' },
+            19: { icon: '🥭', size: '愛文芒果', tip: '寶寶身上覆蓋著保護皮膚的胎脂，睡覺時可嘗試左側躺。' },
+            20: { icon: '🍌', size: '香蕉', tip: '孕期過一半啦！這段時間適合安排高層次超音波檢查。' },
+            21: { icon: '🥕', size: '紅蘿蔔', tip: '寶寶的作息越來越有規律，飯後常會特別活潑。' },
+            22: { icon: '🥒', size: '小黃瓜', tip: '寶寶的觸覺發達，會自己抓臍帶或摸摸臉喔！' },
+            23: { icon: '🥭', size: '大芒果', tip: '寶寶對外界聲音更敏感了，多放點柔和音樂吧。' },
+            24: { icon: '🌽', size: '玉米', tip: '24～28 週記得安排妊娠糖尿病糖水篩檢喔。' },
+            25: { icon: '🥦', size: '花椰菜', tip: '胎動力道變明顯，有時爸爸把手放肚子上也摸得到了。' },
+            26: { icon: '🥬', size: '青江菜', tip: '寶寶會練習呼吸動作，偶爾有規律小跳動可能是打嗝喔！' },
+            27: { icon: '🥬', size: '高麗菜苗', tip: '即將邁入孕晚期，注意腿部保暖與預防抽筋。' },
+            28: { icon: '🍆', size: '紫茄子', tip: '滿 28 週起建議每天固定數胎動，2 小時內滿 10 次最安心。' },
+            29: { icon: '🎃', size: '栗子南瓜', tip: '寶寶大腦快速發育，記得補充 DHA 與優質蛋白質。' },
+            30: { icon: '🥬', size: '大白菜', tip: '子宮空間變小，胎動從大翻身轉為明顯的伸展與推擠。' },
+            31: { icon: '🥥', size: '椰子', tip: '多觀察寶寶每天最活躍的時段，建立專屬胎動節奏。' },
+            32: { icon: '🍈', size: '哈密瓜', tip: '產檢頻率開始變密集，隨時留意宮縮與胎動變化。' },
+            33: { icon: '🍍', size: '鳳梨', tip: '可以開始慢慢整理待產包，心裡會更踏實喔。' },
+            34: { icon: '🍈', size: '網紋甜瓜', tip: '寶寶肺部接近成熟，每天飯後或睡前別忘了數胎動。' },
+            35: { icon: '🍈', size: '香瓜', tip: '35～37 週產檢會安排乙型鏈球菌篩檢。' },
+            36: { icon: '🥬', size: '美生菜', tip: '寶寶的頭可能開始下降入盆，骨盆略有壓迫感屬正常。' },
+            37: { icon: '🍉', size: '小玉西瓜', tip: '恭喜滿 37 週足月啦！隨時準備迎接寶寶到來。' },
+            38: { icon: '🎃', size: '大冬瓜', tip: '雖然空間變擠，但寶寶每天還是要有明顯胎動喔！' },
+            39: { icon: '🍉', size: '大西瓜', tip: '留意產兆（規律陣痛、落紅、破水），保持放鬆深呼吸。' },
+            40: { icon: '🍼', size: '準備報到的小寶貝', tip: '預產期到了！若胎動減少或有任何產兆請立即聯繫醫院。' }
         };
 
-        let records = []; // 歷史紀錄陣列
+        // 應用程式即時狀態（使用系統時間戳記計算，確保背景不斷線）
+        let state = {
+            mode: 'count10',           // 'count10' | 'hour1'
+            isRunning: false,
+            isPaused: false,
+            startTime: null,           // ms
+            accumulatedPausedMs: 0,    // ms
+            pausedAt: null,            // ms
+            cooldownUntil: null,       // ms
+            kicks: [],                 // [timestamp, ...]
+            selectedTags: [],
+            note: '',
+            cooldownEnabled: true,     // 預設開啟 1 分鐘防連點鎖定
+            goalModalShown: false,
+            timerInterval: null,
+            pendingDeleteId: null,
+            pendingRestoreData: null,
+            calcMethod: 'edd'          // 'edd' | 'lmp'
+        };
+
+        let records = [];
         let pregnancyInfo = null; // { method, edd, lmp, cycleLength }
+        let appInitialized = false;
 
         // ==========================================
-        // 2. 初始化與資料存取
+        // 3. 初始化與生命週期管理
         // ==========================================
         function initApp() {
+            if (appInitialized) return;
+            appInitialized = true;
+
             try {
-                const savedRecords = localStorage.getItem(STORAGE_KEY);
+                const savedRecords = safeGetItem(STORAGE_KEY);
                 if (savedRecords) {
-                    records = JSON.parse(savedRecords);
+                    const parsedRecs = JSON.parse(savedRecords);
+                    if (Array.isArray(parsedRecs)) records = parsedRecs;
                 }
-                const savedSettings = localStorage.getItem(SETTINGS_KEY);
+            } catch (e) {
+                records = [];
+            }
+
+            try {
+                const savedSettings = safeGetItem(SETTINGS_KEY);
                 if (savedSettings) {
                     const parsed = JSON.parse(savedSettings);
                     state.cooldownEnabled = typeof parsed.cooldownEnabled === 'boolean' ? parsed.cooldownEnabled : true;
                 } else {
                     state.cooldownEnabled = true;
                 }
-                document.getElementById('toggle-cooldown').checked = state.cooldownEnabled;
-                const savedPregnancy = localStorage.getItem(PREGNANCY_KEY);
+            } catch (e) {
+                state.cooldownEnabled = true;
+            }
+
+            const cooldownEl = document.getElementById('toggle-cooldown');
+            if (cooldownEl) cooldownEl.checked = state.cooldownEnabled;
+
+            try {
+                const savedPregnancy = safeGetItem(PREGNANCY_KEY);
                 if (savedPregnancy) {
-                    pregnancyInfo = JSON.parse(savedPregnancy);
+                    const parsedPreg = JSON.parse(savedPregnancy);
+                    if (parsedPreg && parsedPreg.edd) pregnancyInfo = parsedPreg;
                 }
             } catch (e) {
-                console.error('讀取本地資料失敗:', e);
-                records = [];
+                pregnancyInfo = null;
             }
 
             renderPregnancyCard();
@@ -789,8 +850,12 @@
             updateModeButtonsUI();
             updateTrackerUI();
             updateHeaderTodayCount();
-            setupPwaAndIcons();
             bindForegroundSyncListeners();
+
+            // PWA 圖示與 Manifest 生成獨立包覆，絕不阻塞主程式
+            try {
+                setupPwaAndIcons();
+            } catch (e) {}
 
             if (restored) {
                 syncTimerAndCheckCompletion();
@@ -799,45 +864,33 @@
         }
 
         function saveRecordsToStorage() {
-            try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
-            } catch (e) {
-                console.error('儲存胎動紀錄失敗:', e);
-                showToast('儲存失敗，請確認瀏覽器儲存空間是否已滿');
-            }
+            safeSetItem(STORAGE_KEY, JSON.stringify(records));
         }
 
-        // 即時保存與還原進行中的計數工作階段
         function saveActiveSession() {
-            try {
-                const payload = {
-                    isRunning: state.isRunning,
-                    isPaused: state.isPaused,
-                    mode: state.mode,
-                    count: state.kicks.length,
-                    kicks: state.kicks,
-                    startTime: state.startTime,
-                    accumulatedPausedMs: state.accumulatedPausedMs,
-                    pausedAt: state.pausedAt,
-                    cooldownUntil: state.cooldownUntil,
-                    selectedTags: state.selectedTags,
-                    note: state.note
-                };
-                localStorage.setItem(ACTIVE_SESSION_KEY, JSON.stringify(payload));
-            } catch (e) {
-                console.warn('保存進行中計時狀態失敗:', e);
-            }
+            const payload = {
+                isRunning: state.isRunning,
+                isPaused: state.isPaused,
+                mode: state.mode,
+                count: state.kicks.length,
+                kicks: state.kicks,
+                startTime: state.startTime,
+                accumulatedPausedMs: state.accumulatedPausedMs,
+                pausedAt: state.pausedAt,
+                cooldownUntil: state.cooldownUntil,
+                selectedTags: state.selectedTags,
+                note: state.note
+            };
+            safeSetItem(ACTIVE_SESSION_KEY, JSON.stringify(payload));
         }
 
         function clearActiveSession() {
-            try {
-                localStorage.removeItem(ACTIVE_SESSION_KEY);
-            } catch (e) {}
+            safeRemoveItem(ACTIVE_SESSION_KEY);
         }
 
         function restoreActiveSession() {
             try {
-                const raw = localStorage.getItem(ACTIVE_SESSION_KEY);
+                const raw = safeGetItem(ACTIVE_SESSION_KEY);
                 if (!raw) return false;
                 const saved = JSON.parse(raw);
                 if (!saved || (!saved.isRunning && (!Array.isArray(saved.kicks) || saved.kicks.length === 0))) {
@@ -856,14 +909,14 @@
                 state.note = typeof saved.note === 'string' ? saved.note : '';
                 state.goalModalShown = false;
 
-                document.getElementById('tracker-note-input').value = state.note;
+                const noteInput = document.getElementById('tracker-note-input');
+                if (noteInput) noteInput.value = state.note;
 
                 if (state.isRunning) {
                     startTimerLoop();
                 }
                 return true;
             } catch (e) {
-                console.warn('還原進行中計時狀態失敗:', e);
                 return false;
             }
         }
@@ -877,50 +930,272 @@
             window.addEventListener('focus', handleForegroundSync);
             window.addEventListener('pageshow', handleForegroundSync);
         }
-                const savedSettings = localStorage.getItem(SETTINGS_KEY);
-                if (savedSettings) {
-                    const parsed = JSON.parse(savedSettings);
-                    state.cooldownEnabled = typeof parsed.cooldownEnabled === 'boolean' ? parsed.cooldownEnabled : true;
+
+        // ==========================================
+        // 4. 分頁切換管理
+        // ==========================================
+        function switchTab(tabName) {
+            const tabs = ['tracker', 'history', 'stats', 'guide'];
+            tabs.forEach(t => {
+                const section = document.getElementById(`tab-${t}`);
+                const navBtn = document.getElementById(`nav-${t}`);
+                if (!section || !navBtn) return;
+
+                if (t === tabName) {
+                    section.classList.remove('hidden');
+                    navBtn.classList.remove('text-milktea-500');
+                    navBtn.classList.add('text-coral-500');
+                    const label = navBtn.querySelector('span');
+                    if (label) {
+                        label.classList.remove('font-medium');
+                        label.classList.add('font-bold');
+                    }
                 } else {
-                    state.cooldownEnabled = true;
+                    section.classList.add('hidden');
+                    navBtn.classList.remove('text-coral-500');
+                    navBtn.classList.add('text-milktea-500');
+                    const label = navBtn.querySelector('span');
+                    if (label) {
+                        label.classList.remove('font-bold');
+                        label.classList.add('font-medium');
+                    }
                 }
-                document.getElementById('toggle-cooldown').checked = state.cooldownEnabled;
-                const savedPregnancy = localStorage.getItem(PREGNANCY_KEY);
-                if (savedPregnancy) {
-                    pregnancyInfo = JSON.parse(savedPregnancy);
-                }
-            } catch (e) {
-                console.error('讀取本地資料失敗:', e);
-                records = [];
-            }
+            });
 
-            renderPregnancyCard();
-            renderTrackerTags();
-            updateTrackerUI();
-            updateHeaderTodayCount();
-            setupPwaAndIcons();
-        }
-
-        function saveRecordsToStorage() {
-            try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
-            } catch (e) {
-                console.error('儲存胎動紀錄失敗:', e);
-                showToast('儲存失敗，請確認瀏覽器儲存空間是否已滿');
-            }
+            if (tabName === 'history') renderHistory();
+            if (tabName === 'stats') renderStats();
         }
 
         // ==========================================
-        // 2.2 專屬 App 桌面圖示與全螢幕 PWA Manifest 動態生成
+        // 5. 懷孕週數計算與頂部孕期狀態卡
+        // ==========================================
+        function parseLocalDateStr(dateStr) {
+            const parts = String(dateStr).split('-').map(Number);
+            if (parts.length !== 3 || parts.some(isNaN)) return null;
+            return new Date(parts[0], parts[1] - 1, parts[2]);
+        }
+
+        function calcPregnancyMetrics(eddStr, targetDate = new Date()) {
+            const eddDate = parseLocalDateStr(eddStr);
+            if (!eddDate) return null;
+
+            const ref = new Date(targetDate.getFullYear(), targetDate.getMonth(), targetDate.getDate());
+            const msPerDay = 24 * 60 * 60 * 1000;
+            const daysRemaining = Math.round((eddDate.getTime() - ref.getTime()) / msPerDay);
+            const totalDaysPregnant = 280 - daysRemaining;
+
+            const clampedDays = Math.max(0, totalDaysPregnant);
+            const weeks = Math.floor(clampedDays / 7);
+            const days = clampedDays % 7;
+            const progressPct = Math.min(100, Math.max(0, Math.round((clampedDays / 280) * 100)));
+
+            let trimester = '孕早期（第一孕期）';
+            if (weeks >= 28) trimester = '孕晚期（第三孕期）';
+            else if (weeks >= 14) trimester = '孕中期（第二孕期）';
+
+            const conceptionDate = new Date(eddDate.getTime() - 266 * msPerDay);
+            const guideWeek = Math.min(40, Math.max(4, weeks));
+            const guide = WEEKLY_BABY_GUIDE[guideWeek] || WEEKLY_BABY_GUIDE[28];
+
+            return {
+                eddStr: eddStr.replace(/-/g, '/'),
+                conceptionStr: getLocalDateKey(conceptionDate).replace(/-/g, '/'),
+                weeks,
+                days,
+                totalDaysPregnant: clampedDays,
+                daysRemaining,
+                progressPct,
+                trimester,
+                fullLabel: `${weeks} 週 ${days} 天`,
+                shortLabel: `${weeks}W+${days}D`,
+                guide
+            };
+        }
+
+        function renderPregnancyCard() {
+            const card = document.getElementById('pregnancy-status-card');
+            if (!card) return;
+
+            if (!pregnancyInfo || !pregnancyInfo.edd) {
+                card.innerHTML = `
+                    <div class="bg-gradient-to-r from-coral-50 to-cream-200/80 rounded-3xl p-4 border border-coral-200/60 flex items-center justify-between gap-3 shadow-soft">
+                        <div class="flex items-center gap-3">
+                            <div class="w-11 h-11 rounded-2xl bg-white text-coral-500 flex items-center justify-center text-xl shadow-xs shrink-0">🤰</div>
+                            <div>
+                                <p class="text-xs font-bold text-milktea-900">設定預產期 / 計算懷孕週數</p>
+                                <p class="text-[11px] text-milktea-600 mt-0.5">自動追蹤週數、寶寶蔬果大小與產檢提醒</p>
+                            </div>
+                        </div>
+                        <span class="text-xs font-bold text-coral-600 bg-white px-3 py-1.5 rounded-full shadow-xs shrink-0">去設定</span>
+                    </div>`;
+                return;
+            }
+
+            const m = calcPregnancyMetrics(pregnancyInfo.edd);
+            if (!m) return;
+
+            const countdownText = m.daysRemaining > 0
+                ? `距離預產期還有 <strong class="text-coral-600">${m.daysRemaining}</strong> 天`
+                : (m.daysRemaining === 0 ? `<strong class="text-coral-600">今天就是預產期囉！</strong>` : `已過預產期 ${Math.abs(m.daysRemaining)} 天`);
+
+            card.innerHTML = `
+                <div class="bg-white rounded-3xl p-4 shadow-soft border border-milktea-100 space-y-3">
+                    <div class="flex items-start justify-between gap-2">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 rounded-2xl bg-coral-50 border border-coral-100 flex items-center justify-center text-2xl shrink-0">${m.guide.icon}</div>
+                            <div>
+                                <div class="flex items-center gap-1.5 flex-wrap">
+                                    <span class="text-base font-bold text-milktea-900">${m.fullLabel}</span>
+                                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-coral-50 text-coral-600 border border-coral-100">${m.shortLabel}</span>
+                                </div>
+                                <p class="text-[11px] text-milktea-500 mt-0.5">${m.trimester} ・ 寶寶像顆<strong class="text-milktea-700">${m.guide.size}</strong></p>
+                            </div>
+                        </div>
+                        <span class="text-[10px] font-bold text-milktea-500 bg-cream-100 px-2.5 py-1 rounded-full shrink-0">修改</span>
+                    </div>
+
+                    <div class="space-y-1.5">
+                        <div class="flex items-center justify-between text-[11px]">
+                            <span class="text-milktea-600">${countdownText}</span>
+                            <span class="font-bold text-milktea-700">${m.progressPct}%</span>
+                        </div>
+                        <div class="w-full h-2 bg-cream-200 rounded-full overflow-hidden">
+                            <div class="h-full bg-gradient-to-r from-coral-400 to-coral-500 rounded-full transition-all duration-500" style="width: ${m.progressPct}%"></div>
+                        </div>
+                    </div>
+
+                    <div class="bg-cream-100/80 rounded-2xl px-3 py-2 text-[11px] text-milktea-700 leading-relaxed flex items-start gap-1.5">
+                        <span class="text-coral-500 shrink-0">💡</span>
+                        <span>${m.guide.tip}</span>
+                    </div>
+                </div>`;
+        }
+
+        function openPregnancyModal() {
+            const modal = document.getElementById('pregnancy-modal');
+            const eddInput = document.getElementById('input-edd-date');
+            const lmpInput = document.getElementById('input-lmp-date');
+            const cycleSelect = document.getElementById('input-cycle-length');
+            const clearBtn = document.getElementById('btn-clear-pregnancy');
+
+            if (pregnancyInfo) {
+                state.calcMethod = pregnancyInfo.method || 'edd';
+                if (pregnancyInfo.edd) eddInput.value = pregnancyInfo.edd;
+                if (pregnancyInfo.lmp) lmpInput.value = pregnancyInfo.lmp;
+                if (pregnancyInfo.cycleLength) cycleSelect.value = String(pregnancyInfo.cycleLength);
+                clearBtn.classList.remove('hidden');
+            } else {
+                state.calcMethod = 'edd';
+                const defaultEdd = new Date();
+                defaultEdd.setDate(defaultEdd.getDate() + 84); // 預設約 28 週
+                eddInput.value = getLocalDateKey(defaultEdd);
+                lmpInput.value = '';
+                cycleSelect.value = '28';
+                clearBtn.classList.add('hidden');
+            }
+
+            switchCalcMethod(state.calcMethod);
+            updatePregnancyPreview();
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closePregnancyModal() {
+            const modal = document.getElementById('pregnancy-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function switchCalcMethod(method) {
+            state.calcMethod = method;
+            const tabEdd = document.getElementById('calc-tab-edd');
+            const tabLmp = document.getElementById('calc-tab-lmp');
+            const grpEdd = document.getElementById('input-group-edd');
+            const grpLmp = document.getElementById('input-group-lmp');
+
+            if (method === 'edd') {
+                tabEdd.className = 'py-2 rounded-xl text-xs font-bold bg-white text-coral-600 shadow-xs transition';
+                tabLmp.className = 'py-2 rounded-xl text-xs font-medium text-milktea-700 transition';
+                grpEdd.classList.remove('hidden');
+                grpLmp.classList.add('hidden');
+            } else {
+                tabLmp.className = 'py-2 rounded-xl text-xs font-bold bg-white text-coral-600 shadow-xs transition';
+                tabEdd.className = 'py-2 rounded-xl text-xs font-medium text-milktea-700 transition';
+                grpLmp.classList.remove('hidden');
+                grpEdd.classList.add('hidden');
+            }
+            updatePregnancyPreview();
+        }
+
+        function computeEddFromModalInputs() {
+            if (state.calcMethod === 'edd') {
+                const eddVal = document.getElementById('input-edd-date').value;
+                return eddVal ? { method: 'edd', edd: eddVal, lmp: '', cycleLength: 28 } : null;
+            } else {
+                const lmpVal = document.getElementById('input-lmp-date').value;
+                const cycleLen = parseInt(document.getElementById('input-cycle-length').value, 10) || 28;
+                if (!lmpVal) return null;
+                const lmpDate = parseLocalDateStr(lmpVal);
+                if (!lmpDate) return null;
+                // 標準 LMP + 280 天 + (月經週期 - 28) 天校正
+                const eddDate = new Date(lmpDate.getTime());
+                eddDate.setDate(eddDate.getDate() + 280 + (cycleLen - 28));
+                return { method: 'lmp', edd: getLocalDateKey(eddDate), lmp: lmpVal, cycleLength: cycleLen };
+            }
+        }
+
+        function updatePregnancyPreview() {
+            const box = document.getElementById('pregnancy-preview-box');
+            const computed = computeEddFromModalInputs();
+            if (!computed || !computed.edd) {
+                box.classList.add('hidden');
+                return;
+            }
+            const m = calcPregnancyMetrics(computed.edd);
+            if (!m) {
+                box.classList.add('hidden');
+                return;
+            }
+            box.classList.remove('hidden');
+            document.getElementById('preview-week-text').textContent = `${m.fullLabel} (${m.shortLabel})`;
+            document.getElementById('preview-edd').textContent = m.eddStr;
+            document.getElementById('preview-trimester').textContent = m.trimester.split('（')[0];
+            document.getElementById('preview-conception').textContent = m.conceptionStr;
+            document.getElementById('preview-days').textContent = `${m.totalDaysPregnant} 天 / 剩 ${Math.max(0, m.daysRemaining)} 天`;
+        }
+
+        function savePregnancySettings() {
+            const computed = computeEddFromModalInputs();
+            if (!computed || !computed.edd) {
+                showToast('請先選擇日期再儲存喔');
+                return;
+            }
+            pregnancyInfo = computed;
+            safeSetItem(PREGNANCY_KEY, JSON.stringify(pregnancyInfo));
+            renderPregnancyCard();
+            closePregnancyModal();
+            showToast('已儲存孕期週數設定！');
+        }
+
+        function clearPregnancySettings() {
+            pregnancyInfo = null;
+            safeRemoveItem(PREGNANCY_KEY);
+            renderPregnancyCard();
+            closePregnancyModal();
+            showToast('已清除預產期設定');
+        }
+
+        // ==========================================
+        // 6. PWA 專屬圖示與 Manifest 動態生成
         // ==========================================
         function generateAppIconPng(size) {
             const canvas = document.createElement('canvas');
             canvas.width = size;
             canvas.height = size;
             const ctx = canvas.getContext('2d');
+            if (!ctx) return '';
             const s = size / 512;
 
-            // 暖珊瑚粉漸層圓角背景
             const grad = ctx.createLinearGradient(0, 0, size, size);
             grad.addColorStop(0, '#F7A99F');
             grad.addColorStop(1, '#E87A6D');
@@ -940,24 +1215,25 @@
             ctx.fillStyle = grad;
             ctx.fill();
 
-            // 繪製暖米白雙腳丫圖示
             ctx.save();
             ctx.scale(s, s);
             ctx.fillStyle = '#FDFBF7';
 
-            // 左小腳掌與腳趾
-            const leftFoot = new Path2D('M188 232c-34-6-66 14-72 50-6 28 6 57 26 75 17 14 39 18 59 9 23-11 33-38 30-65-3-30-15-63-43-69z');
-            ctx.fill(leftFoot);
+            if (typeof Path2D !== 'undefined') {
+                const leftFoot = new Path2D('M188 232c-34-6-66 14-72 50-6 28 6 57 26 75 17 14 39 18 59 9 23-11 33-38 30-65-3-30-15-63-43-69z');
+                ctx.fill(leftFoot);
+            }
             [[124, 188, 22], [168, 168, 20], [212, 176, 18], [246, 202, 16]].forEach(([x, y, rad]) => {
                 ctx.beginPath();
                 ctx.arc(x, y, rad, 0, Math.PI * 2);
                 ctx.fill();
             });
 
-            // 右小腳掌與腳趾
             ctx.globalAlpha = 0.92;
-            const rightFoot = new Path2D('M324 272c34-6 66 14 72 50 6 28-6 57-26 75-17 14-39 18-59 9-23-11-33-38-30-65 3-30 15-63 43-69z');
-            ctx.fill(rightFoot);
+            if (typeof Path2D !== 'undefined') {
+                const rightFoot = new Path2D('M324 272c34-6 66 14 72 50 6 28-6 57-26 75-17 14-39 18-59 9-23-11-33-38-30-65 3-30 15-63 43-69z');
+                ctx.fill(rightFoot);
+            }
             [[388, 228, 22], [344, 208, 20], [300, 216, 18], [266, 242, 16]].forEach(([x, y, rad]) => {
                 ctx.beginPath();
                 ctx.arc(x, y, rad, 0, Math.PI * 2);
@@ -974,13 +1250,11 @@
                 const icon192 = generateAppIconPng(192);
                 const icon512 = generateAppIconPng(512);
 
-                // 設定 iOS Apple Touch Icon 與指南頁預覽圖
                 const appleLink = document.getElementById('apple-touch-icon-link');
-                if (appleLink) appleLink.href = icon180;
+                if (appleLink && icon180) appleLink.href = icon180;
                 const previewImg = document.getElementById('pwa-icon-preview');
-                if (previewImg) previewImg.src = icon180;
+                if (previewImg && icon180) previewImg.src = icon180;
 
-                // 動態生成 Web App Manifest 並透過 Blob URL 掛載
                 const manifest = {
                     name: '小腳丫日記 - 溫柔胎動紀錄',
                     short_name: '小腳丫日記',
@@ -999,11 +1273,12 @@
                 const manifestUrl = URL.createObjectURL(blob);
                 const manifestLink = document.getElementById('pwa-manifest-link');
                 if (manifestLink) manifestLink.href = manifestUrl;
-            } catch (e) {
-                console.warn('PWA 圖示或 Manifest 初始化略過:', e);
-            }
+            } catch (e) {}
         }
 
+        // ==========================================
+        // 7. 計數器核心邏輯（系統時間戳記計算）
+        // ==========================================
         function toggleCooldownSetting() {
             state.cooldownEnabled = document.getElementById('toggle-cooldown').checked;
             if (!state.cooldownEnabled) {
@@ -1012,17 +1287,12 @@
                 const lastKick = state.kicks[state.kicks.length - 1];
                 state.cooldownUntil = lastKick + COOLDOWN_SECONDS * 1000;
             }
-            try {
-                localStorage.setItem(SETTINGS_KEY, JSON.stringify({ cooldownEnabled: state.cooldownEnabled }));
-            } catch (e) {}
+            safeSetItem(SETTINGS_KEY, JSON.stringify({ cooldownEnabled: state.cooldownEnabled }));
             if (state.isRunning || state.kicks.length > 0) saveActiveSession();
             updateCooldownBadge();
             showToast(state.cooldownEnabled ? '已開啟 1 分鐘防連點鎖定' : '已關閉防連點鎖定');
         }
 
-        // ==========================================
-        // 4. 計數器核心邏輯（系統時間戳記計算）
-        // ==========================================
         function getElapsedMs() {
             if (!state.startTime) return 0;
             const refNow = state.pausedAt !== null ? state.pausedAt : Date.now();
@@ -1042,6 +1312,8 @@
         function updateModeButtonsUI() {
             const btn10 = document.getElementById('mode-btn-count10');
             const btn1h = document.getElementById('mode-btn-hour1');
+            if (!btn10 || !btn1h) return;
+
             if (state.mode === 'count10') {
                 btn10.className = 'flex-1 py-2.5 px-3 rounded-xl text-sm font-bold transition-all duration-200 bg-white text-coral-600 shadow-sm';
                 btn1h.className = 'flex-1 py-2.5 px-3 rounded-xl text-sm font-medium transition-all duration-200 text-milktea-700 hover:text-milktea-900';
@@ -1068,15 +1340,12 @@
 
         function recordKick() {
             const now = Date.now();
-
-            // 檢查防連點鎖定（依據 cooldownUntil - Date.now() 即時換算）
             const cooldownRemain = getCooldownRemainingSec();
             if (cooldownRemain > 0) {
                 showToast(`連續動作算 1 次喔！再過 ${cooldownRemain} 秒即可記錄下一次`);
                 return;
             }
 
-            // 若是第一下，啟動計時器並記錄精準開始時間戳記
             if (!state.isRunning && state.kicks.length === 0) {
                 state.isRunning = true;
                 state.isPaused = false;
@@ -1086,7 +1355,6 @@
                 state.goalModalShown = false;
                 startTimerLoop();
             } else if (state.isPaused) {
-                // 若在暫停中點擊胎動，自動恢復計時並累加暫停時間
                 if (state.pausedAt !== null) {
                     state.accumulatedPausedMs += Math.max(0, now - state.pausedAt);
                     state.pausedAt = null;
@@ -1094,22 +1362,21 @@
                 state.isPaused = false;
             }
 
-            // 寫入胎動時間戳記並更新防連點冷卻結束時間
             state.kicks.push(now);
             state.cooldownUntil = state.cooldownEnabled ? now + COOLDOWN_SECONDS * 1000 : null;
             saveActiveSession();
 
-            // 觸發視覺回饋動畫（水波紋 + 數字彈跳）
             triggerRippleEffect();
             const countEl = document.getElementById('kick-count-display');
-            countEl.classList.remove('animate-pop');
-            void countEl.offsetWidth; // 強制重繪以重播動畫
-            countEl.classList.add('animate-pop');
+            if (countEl) {
+                countEl.classList.remove('animate-pop');
+                void countEl.offsetWidth;
+                countEl.classList.add('animate-pop');
+            }
 
             updateTrackerUI();
             syncTimerAndCheckCompletion();
 
-            // 檢查「數滿 10 次」模式是否達標
             if (state.mode === 'count10' && state.kicks.length >= 10) {
                 state.isPaused = true;
                 state.pausedAt = now;
@@ -1122,6 +1389,7 @@
 
         function triggerRippleEffect() {
             const container = document.getElementById('ripple-container');
+            if (!container) return;
             const ripple = document.createElement('div');
             ripple.className = 'absolute w-52 h-52 rounded-full border-4 border-coral-400/60 bg-coral-300/20 animate-ripple';
             container.appendChild(ripple);
@@ -1130,7 +1398,6 @@
 
         function startTimerLoop() {
             clearInterval(state.timerInterval);
-            // 使用 250ms 高頻率讀取系統時間戳記差值，確保秒數流暢且切回前景不跳秒
             state.timerInterval = setInterval(syncTimerAndCheckCompletion, 250);
         }
 
@@ -1138,9 +1405,7 @@
             updateTimerDisplay();
             updateCooldownBadge();
 
-            // 檢查「限時 1 小時」模式是否在背景或前景倒數歸零
             if (state.mode === 'hour1' && state.isRunning && !state.isPaused && getRemainingMs() <= 0) {
-                // 鎖定結束時間於精準滿 60 分鐘處
                 state.pausedAt = state.startTime + state.accumulatedPausedMs + ONE_HOUR_MS;
                 state.isPaused = true;
                 saveActiveSession();
@@ -1178,7 +1443,6 @@
             if (state.kicks.length === 0) return;
             state.kicks.pop();
             if (state.kicks.length === 0) {
-                // 若撤銷到 0 次，重置整個階段
                 resetSessionState();
                 showToast('已撤銷並重置計數');
             } else {
@@ -1193,6 +1457,7 @@
 
         function updateCooldownBadge() {
             const badge = document.getElementById('cooldown-badge');
+            if (!badge) return;
             if (!state.cooldownEnabled || state.kicks.length === 0) {
                 badge.innerHTML = '';
                 return;
@@ -1206,13 +1471,15 @@
         }
 
         function updateTimerDisplay() {
+            const timerEl = document.getElementById('display-timer');
+            if (!timerEl) return;
             let displaySec = 0;
             if (state.mode === 'count10') {
                 displaySec = Math.floor(getElapsedMs() / 1000);
             } else {
                 displaySec = state.startTime ? Math.ceil(getRemainingMs() / 1000) : ONE_HOUR_SECONDS;
             }
-            document.getElementById('display-timer').textContent = formatMMSS(displaySec);
+            timerEl.textContent = formatMMSS(displaySec);
         }
 
         function updateTrackerUI() {
@@ -1222,15 +1489,11 @@
             document.getElementById('display-start-time').textContent = state.startTime ? formatTimeHM(new Date(state.startTime)) : '--:--';
             updateTimerDisplay();
 
-            // 更新按鈕啟用狀態
             document.getElementById('btn-undo').disabled = count === 0;
             document.getElementById('btn-pause').disabled = !state.isRunning;
             document.getElementById('btn-finish').disabled = count === 0;
-
-            // 更新暫停文字
             document.getElementById('text-pause').textContent = state.isPaused ? '繼續計時' : '暫停計時';
 
-            // 更新「背景計時保護中」狀態標籤
             const bgBadge = document.getElementById('bg-protection-badge');
             const bgDot = document.getElementById('bg-protection-dot');
             const bgText = document.getElementById('bg-protection-text');
@@ -1248,7 +1511,6 @@
                 bgText.textContent = '背景計時保護中';
             }
 
-            // 主按鈕呼吸燈效果與提示語
             const mainBtn = document.getElementById('kick-main-btn');
             const hint = document.getElementById('tracker-status-hint');
             if (state.isRunning && !state.isPaused) {
@@ -1278,7 +1540,8 @@
             state.note = '';
             state.goalModalShown = false;
             clearActiveSession();
-            document.getElementById('tracker-note-input').value = '';
+            const noteInput = document.getElementById('tracker-note-input');
+            if (noteInput) noteInput.value = '';
             renderTrackerTags();
             updateTrackerUI();
             updateCooldownBadge();
@@ -1292,10 +1555,11 @@
         }
 
         // ==========================================
-        // 5. 標籤選擇與儲存彈窗邏輯
+        // 8. 標籤選擇與儲存彈窗邏輯
         // ==========================================
         function renderTrackerTags() {
             const container = document.getElementById('tracker-tags-container');
+            if (!container) return;
             container.innerHTML = PRESET_TAGS.map(tag => {
                 const isSelected = state.selectedTags.includes(tag);
                 return `<button type="button" onclick="toggleTag('${tag}')"
@@ -1320,6 +1584,7 @@
 
         function renderModalTags() {
             const container = document.getElementById('modal-tags-container');
+            if (!container) return;
             container.innerHTML = PRESET_TAGS.map(tag => {
                 const isSelected = state.selectedTags.includes(tag);
                 return `<button type="button" onclick="toggleTag('${tag}')"
@@ -1381,9 +1646,8 @@
                 ? new Date(startMs + state.accumulatedPausedMs + ONE_HOUR_MS).toISOString()
                 : new Date().toISOString();
 
-            const gestationWeek = (pregnancyInfo && pregnancyInfo.edd)
-                ? calcPregnancyMetrics(pregnancyInfo.edd, startObj).shortLabel
-                : '';
+            const metrics = (pregnancyInfo && pregnancyInfo.edd) ? calcPregnancyMetrics(pregnancyInfo.edd, startObj) : null;
+            const gestationWeek = metrics ? metrics.shortLabel : '';
 
             const newRecord = {
                 id: 'rec_' + Date.now(),
@@ -1397,7 +1661,7 @@
                 note: note
             };
 
-            records.unshift(newRecord); // 最新紀錄排在最前面
+            records.unshift(newRecord);
             saveRecordsToStorage();
             closeSaveModal();
             resetSessionState();
@@ -1412,7 +1676,7 @@
         }
 
         // ==========================================
-        // 6. 歷史紀錄渲染、刪除與匯出功能
+        // 9. 歷史紀錄渲染、刪除與匯出功能
         // ==========================================
         function renderHistory() {
             const listEl = document.getElementById('history-list');
@@ -1426,14 +1690,13 @@
                         </div>
                         <p class="text-sm font-bold text-milktea-700">還沒有胎動紀錄喔</p>
                         <p class="text-xs text-milktea-500">回到「計數」頁面，記錄寶寶可愛的胎動吧！</p>
-                        <button onclick="loadSampleData()" class="mt-2 px-4 py-2 rounded-full bg-cream-200 hover:bg-milktea-200 text-milktea-700 text-xs font-bold transition">
+                        <button type="button" onclick="loadSampleData()" class="mt-2 px-4 py-2 rounded-full bg-cream-200 hover:bg-milktea-200 text-milktea-700 text-xs font-bold transition">
                             載入範例資料體驗看看
                         </button>
                     </div>`;
                 return;
             }
 
-            // 依日期分組 (YYYY-MM-DD)
             const grouped = {};
             records.forEach(rec => {
                 const dateKey = getLocalDateKey(new Date(rec.startTime));
@@ -1499,7 +1762,7 @@
                                 <p class="text-xs text-milktea-500 mt-0.5">花費時間：${formatDurationText(rec.durationSeconds)}</p>
                             </div>
                         </div>
-                        <button onclick="openDeleteModal('${rec.id}')" aria-label="刪除紀錄"
+                        <button type="button" onclick="openDeleteModal('${rec.id}')" aria-label="刪除紀錄"
                             class="p-1.5 text-milktea-300 hover:text-coral-500 rounded-lg transition">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
                         </button>
@@ -1533,24 +1796,23 @@
             showToast('已刪除該筆紀錄');
         }
 
-        // 複製產檢摘要（使用相容性高的 execCommand 方式）
         function copyMedicalSummary() {
             if (records.length === 0) {
                 showToast('目前沒有可匯出的紀錄喔');
                 return;
             }
-            const recent = records.slice(0, 15); // 取最近 15 筆方便產檢閱讀
+            const recent = records.slice(0, 15);
             let pregnancyHeader = '';
             if (pregnancyInfo && pregnancyInfo.edd) {
                 const m = calcPregnancyMetrics(pregnancyInfo.edd);
-                pregnancyHeader = `預產期：${m.eddStr}｜目前週數：${m.fullLabel} (${m.shortLabel})\n`;
+                if (m) pregnancyHeader = `預產期：${m.eddStr}｜目前週數：${m.fullLabel} (${m.shortLabel})\n`;
             }
             let text = `【小腳丫日記 - 產檢胎動摘要】\n匯出日期：${getLocalDateKey(new Date())}\n${pregnancyHeader}近期共 ${recent.length} 筆紀錄：\n\n`;
             recent.forEach(r => {
                 const d = new Date(r.startTime);
                 const mode = r.mode === 'count10' ? '數滿10次' : '限時1小時';
                 const weekStr = r.gestationWeek ? ` (${r.gestationWeek})` : '';
-                const tags = r.tags.length ? ` [${r.tags.join('、')}]` : '';
+                const tags = r.tags && r.tags.length ? ` [${r.tags.join('、')}]` : '';
                 const note = r.note ? ` 備註：${r.note}` : '';
                 text += `• ${getLocalDateKey(d)} ${formatTimeHM(d)}${weekStr}｜${r.count}次（耗時 ${formatDurationText(r.durationSeconds)}，${mode}）${tags}${note}\n`;
             });
@@ -1570,7 +1832,6 @@
             document.body.removeChild(textarea);
         }
 
-        // 下載 CSV 報表（含 UTF-8 BOM 確保 Excel 開啟不亂碼）
         function exportCSV() {
             if (records.length === 0) {
                 showToast('目前沒有可下載的紀錄喔');
@@ -1595,7 +1856,7 @@
             let metaLine = '';
             if (pregnancyInfo && pregnancyInfo.edd) {
                 const m = calcPregnancyMetrics(pregnancyInfo.edd);
-                metaLine = `"預產期：${m.eddStr}","目前週數：${m.fullLabel} (${m.shortLabel})"\n`;
+                if (m) metaLine = `"預產期：${m.eddStr}","目前週數：${m.fullLabel} (${m.shortLabel})"\n`;
             }
 
             const csvContent = '\uFEFF' + metaLine + headers.join(',') + '\n' + rows.join('\n');
@@ -1612,7 +1873,7 @@
         }
 
         // ==========================================
-        // 6.5 JSON 完整備份與還原功能
+        // 10. JSON 完整備份與還原功能
         // ==========================================
         function exportJsonBackup() {
             const backupPayload = {
@@ -1641,7 +1902,7 @@
 
         function triggerJsonImport() {
             const input = document.getElementById('json-import-input');
-            input.value = ''; // 清空以允許重複選擇同一個檔案
+            input.value = '';
             input.click();
         }
 
@@ -1658,7 +1919,6 @@
                         return;
                     }
 
-                    // 驗證每筆紀錄基本欄位
                     const validRecords = parsed.records.filter(r =>
                         r && typeof r === 'object' && r.startTime && typeof r.count === 'number'
                     );
@@ -1670,7 +1930,6 @@
                         settings: parsed.settings || null
                     };
 
-                    // 填入預覽資訊並開啟確認彈窗
                     const expDate = state.pendingRestoreData.exportedAt
                         ? `${getLocalDateKey(new Date(state.pendingRestoreData.exportedAt))} ${formatTimeHM(new Date(state.pendingRestoreData.exportedAt))}`
                         : '未知日期';
@@ -1711,26 +1970,20 @@
                     state.cooldownEnabled = data.settings.cooldownEnabled;
                 }
             } else {
-                // 合併模式：以 id 與 startTime 避免重複
                 const existingKeys = new Set(records.map(r => `${r.id || ''}_${r.startTime}`));
                 const newItems = data.records.filter(r => !existingKeys.has(`${r.id || ''}_${r.startTime}`));
                 records = [...records, ...newItems].sort((a, b) => new Date(b.startTime) - new Date(a.startTime));
 
-                // 若原本未設定預產期，則套用備份中的孕期設定
                 if (!pregnancyInfo && data.pregnancyInfo) {
                     pregnancyInfo = { ...data.pregnancyInfo };
                 }
             }
 
-            // 寫回 localStorage
             saveRecordsToStorage();
-            try {
-                if (pregnancyInfo) localStorage.setItem(PREGNANCY_KEY, JSON.stringify(pregnancyInfo));
-                else localStorage.removeItem(PREGNANCY_KEY);
-                localStorage.setItem(SETTINGS_KEY, JSON.stringify({ cooldownEnabled: state.cooldownEnabled }));
-            } catch (e) {}
+            if (pregnancyInfo) safeSetItem(PREGNANCY_KEY, JSON.stringify(pregnancyInfo));
+            else safeRemoveItem(PREGNANCY_KEY);
+            safeSetItem(SETTINGS_KEY, JSON.stringify({ cooldownEnabled: state.cooldownEnabled }));
 
-            // 同步更新所有畫面
             document.getElementById('toggle-cooldown').checked = state.cooldownEnabled;
             renderPregnancyCard();
             renderHistory();
@@ -1740,7 +1993,7 @@
         }
 
         // ==========================================
-        // 7. 統計與趨勢視覺化（純 SVG 長條圖 + 時段分析）
+        // 11. 統計與趨勢視覺化
         // ==========================================
         function renderStats() {
             const todayKey = getLocalDateKey(new Date());
@@ -1750,7 +2003,6 @@
             document.getElementById('stats-today-kicks').textContent = todayKicks;
             document.getElementById('stats-today-sessions').textContent = todayRecs.length;
 
-            // 1. 計算近 7 天數據
             const days = [];
             for (let i = 6; i >= 0; i--) {
                 const d = new Date();
@@ -1766,7 +2018,6 @@
             const total7Days = days.reduce((s, d) => s + d.total, 0);
             document.getElementById('stats-7day-avg').textContent = `日均 ${Math.round(total7Days / 7)} 次`;
 
-            // 繪製純 SVG 長條圖
             const maxVal = Math.max(10, ...days.map(d => d.total));
             const svgW = 320, svgH = 155;
             const barW = 24;
@@ -1792,7 +2043,6 @@
                     ${barsSvg}
                 </svg>`;
 
-            // 2. 計算寶寶最活躍時段（早、午、晚、深夜）
             const periods = [
                 { key: 'morning', label: '早上 (06-12)', count: 0, color: 'bg-amber-300' },
                 { key: 'afternoon', label: '下午 (12-18)', count: 0, color: 'bg-coral-400' },
@@ -1828,14 +2078,15 @@
         }
 
         // ==========================================
-        // 8. 輔助工具函式與範例資料
+        // 12. 輔助工具函式與範例資料
         // ==========================================
         function updateHeaderTodayCount() {
             const todayKey = getLocalDateKey(new Date());
             const todayKicks = records
                 .filter(r => getLocalDateKey(new Date(r.startTime)) === todayKey)
                 .reduce((sum, r) => sum + r.count, 0);
-            document.getElementById('header-today-count').textContent = todayKicks;
+            const el = document.getElementById('header-today-count');
+            if (el) el.textContent = todayKicks;
         }
 
         function getLocalDateKey(date) {
@@ -1863,12 +2114,13 @@
         }
 
         function escapeHtml(str) {
-            return str.replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+            return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
         }
 
         let toastTimer = null;
         function showToast(msg) {
             const toast = document.getElementById('toast');
+            if (!toast) return;
             toast.textContent = msg;
             toast.classList.remove('opacity-0');
             toast.classList.add('opacity-100');
@@ -1879,7 +2131,6 @@
             }, 2600);
         }
 
-        // 載入測試範例資料（方便使用者立即預覽歷史紀錄與統計圖表）
         function loadSampleData() {
             const now = new Date();
             const mkDate = (daysAgo, hour, min) => {
@@ -1902,8 +2153,12 @@
             showToast('已載入範例資料，快去「統計」分頁看看圖表吧！');
         }
 
-        // 頁面載入完成後啟動 App
-        window.onload = initApp;
+        // 確保在 DOM 就緒後立即啟動 App
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initApp);
+        } else {
+            initApp();
+        }
     </script>
 </body>
 </html>
